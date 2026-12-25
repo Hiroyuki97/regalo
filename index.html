@@ -80,7 +80,7 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 .suena .oir .on{display:inline}
 .suena .oir .off{display:none}
 
-.suelo{position:relative;width:100%;height:20.5rem;margin-top:1rem}
+.suelo{position:relative;width:100%;height:20.5rem;margin-top:1rem;margin-bottom:1.7rem}
 .arbol{position:absolute;left:50%;bottom:3.6rem;width:10.6rem;margin-left:1.1rem}
 .arbol img{width:100%;height:auto}
 .arbol .luz{position:absolute;left:0;top:0}
@@ -92,6 +92,7 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 .halo{left:-20%;top:2%;width:140%;height:80%;background:radial-gradient(closest-side,rgba(255,206,122,.85),rgba(247,170,80,.35) 45%,rgba(247,170,80,0));opacity:.3;opacity:var(--luz);transition:opacity 1.2s}
 .mueve .todo{animation:sacude .6s ease-in-out}
 .aviso{position:absolute;left:50%;bottom:14.3rem;width:13rem;margin-left:-10.6rem;text-align:center;font-size:1.12rem;line-height:1.3;text-wrap:balance;text-shadow:0 .05rem .4rem #07110f,0 0 .9rem #07110f}
+.nota span{display:block}
 .nota{position:absolute;left:0;bottom:.7rem;width:100%;padding:0 1.2rem;text-align:center;font-size:.9rem;line-height:1.3;color:#dfe5dc;text-wrap:balance;text-shadow:0 .05rem .3rem #0d2023}
 .entrada{-webkit-appearance:none;appearance:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;border:0;background:rgba(5,15,15,.955);color:#f6ecd9;font:inherit;text-align:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s;-webkit-tap-highlight-color:transparent}
 .cubierta .entrada{opacity:1;visibility:visible;transition:none}
@@ -106,6 +107,9 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @media (max-height:560px){.entrada .caja{width:8rem}.entrada .dice{margin-top:.7rem;font-size:1.6rem}.entrada .toca-aqui{margin-top:.8rem}}
 @media (prefers-reduced-motion:reduce){.entrada .caja{animation:none}}
+.apagar{-webkit-appearance:none;appearance:none;display:inline-block;margin:0 0 -.35rem;padding:.35rem .5rem;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hoja.enviado .previo{display:none}
+.enviado .estado{margin:.4rem 0 .8rem;font-size:1.15rem;color:#3a1a22}
 .panel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4.4rem 1rem 1rem;background:rgba(5,13,13,.84)}
 .panel.abre{display:flex}
 .sobre{position:relative;width:19.5rem;max-width:100%;margin:auto;animation:llega .5s cubic-bezier(.2,.8,.3,1)}
@@ -146,6 +150,7 @@ button:focus:not(:focus-visible){outline:0}
 .ancha .fecha{font-size:1.18rem;line-height:1.42;max-width:24em}
 .ancha .reloj{margin:1.05rem 0 .7rem}
 .ancha .musica{margin-top:.6rem;min-height:2.6rem}
+.ancha .nota span,.baja .nota span{display:inline}
 .ancha .nota{bottom:.6rem;font-size:.95rem}
 .ancha .carta{position:absolute;right:4.5%;top:50%;margin-top:-13.6rem;width:21rem}
 .ancha .ramo{width:20.5rem;margin-left:-10.25rem;top:-4.4rem}
@@ -165,7 +170,7 @@ button:focus:not(:focus-visible){outline:0}
 .baja .sep{width:.46em}
 .baja .reloj{margin:.55rem 0 .45rem}
 .baja .musica{margin-top:.35rem;min-height:2.25rem;font-size:1rem}
-.baja .nota{left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));width:54%;padding:0;bottom:.4rem;font-size:.82rem}
+.baja .nota{left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));width:54%;padding:0;bottom:.4rem;font-size:.76rem;white-space:nowrap}
 .baja .nom{margin-top:.1rem}
 .baja .fecha{font-size:1rem;line-height:1.4}
 .baja .carta{position:absolute;right:1.4rem;top:4.7rem;margin:0;width:20.5rem;padding:.45rem .45rem 0}
@@ -223,7 +228,7 @@ button:focus:not(:focus-visible){outline:0}
       <button class="regalo" id="regalo" type="button" aria-label="Regalo cerrado"><span class="todo"><img src="media/regalo-caja.webp" alt="" width="900" height="800"><span class="halo"></span><img class="tapa" src="media/regalo-tapa.webp" alt="" width="900" height="800"></span></button>
       <p class="aviso" id="aviso" aria-live="polite"></p>
     </section>
-    <footer class="nota"><span>La página se desactivará el 16 de abril de 2027 a las 11:59 p. m.</span></footer>
+    <footer class="nota"><span>La página se desactivará el 16 de abril de 2027 a las 11:59 p. m.</span> <button class="apagar" id="apagar" type="button">Apagar la página</button></footer>
   </main>
 </div>
 <button class="entrada" id="entrada" type="button"><span class="caja"><span class="luzcita"></span><img src="media/regalo-caja.webp" alt="" width="900" height="800"><img src="media/regalo-tapa.webp" alt="" width="900" height="800"></span><span class="dice">Tu regalo está en camino</span><span class="toca-aqui">Toca para entrar</span></button>
@@ -236,6 +241,18 @@ button:focus:not(:focus-visible){outline:0}
     <p class="pista" id="cpista">Pista de la contraseña: cumpleaños de Jona</p>
     <p class="estado" aria-live="polite"></p>
     <button class="manda" type="submit">Ver el video</button>
+    <button class="deja" type="button">Volver</button>
+  </form></div>
+</div>
+<div class="panel" id="apaga" role="dialog" aria-modal="true" aria-labelledby="atitulo">
+  <div class="sobre"><div class="ramo" aria-hidden="true"><img src="media/ramo.webp" alt="" width="1000" height="400"><img class="luz" src="media/ramo-l.webp" alt="" width="1000" height="400"></div>
+  <form class="hoja" novalidate>
+    <h2 id="atitulo">Apagar la página</h2>
+    <p class="previo">Si no te gustó, escribe la contraseña y me llegará el aviso para apagarla.</p>
+    <div class="casillas previo"><label>Día<input type="tel" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="apista"></label><label>Mes<input type="tel" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="apista"></label></div>
+    <p class="pista previo" id="apista">Pista de la contraseña: cumpleaños de Jera</p>
+    <p class="estado" aria-live="polite"></p>
+    <button class="manda previo" type="submit">Enviar aviso</button>
     <button class="deja" type="button">Volver</button>
   </form></div>
 </div>
@@ -424,13 +441,31 @@ button:focus:not(:focus-visible){outline:0}
     pase=true; try{sessionStorage.setItem("pase","si")}catch(e){}
     v.cierra(); alterna(true);
   });
+  /* aviso para apagar la pagina: llega por correo con FormSubmit */
+  var AVISO="67f3ba5f60e664eff2dd9264803359a8";
+  var apaga=ventana("apaga","apagar",function(d,m,v){
+    if(huella("apaga:"+d+"-"+m)!=="rlgoud1d1wfwt"){v.no("Esa no es. Inténtalo otra vez.");return}
+    var b=$("apaga").querySelector(".manda"), x=new XMLHttpRequest();
+    b.disabled=true; v.di("Enviando...");
+    function fallo(){b.disabled=false;v.di("No se pudo enviar. Inténtalo otra vez.")}
+    x.open("POST","https://formsubmit.co/ajax/"+AVISO,true); x.timeout=20000;
+    x.setRequestHeader("Content-Type","application/json"); x.setRequestHeader("Accept","application/json");
+    x.onload=function(){
+      var ok=false; try{ok=x.status===200&&String(JSON.parse(x.responseText).success)==="true"}catch(z){}
+      if(!ok){fallo();return}
+      b.disabled=false; $("apaga").querySelector(".hoja").className="hoja enviado"; v.di("Listo, tu aviso ya se envió. Gracias por decírmelo.");
+    };
+    x.onerror=x.ontimeout=fallo;
+    x.send(JSON.stringify({_subject:"Aviso de ikoreeyou.com: pidieron apagar la página",_template:"box",mensaje:"Tocaron Apagar la página y escribieron bien la contraseña."}));
+  });
+  $("apagar").addEventListener("click",function(){$("apaga").querySelector(".hoja").className="hoja";apaga.abre()});
   $("oir").addEventListener("click",function(){if(videoSuena)alterna(false);else if(pase)alterna(true);else candado.abre()});
   video2.addEventListener("playing",function(){if(videoSuena){$("carta").className="carta suena";video.pause()}});
   video2.addEventListener("ended",function(){if(videoSuena)alterna(false)});
   window.addEventListener("load",function(){setTimeout(function(){if(!videoSuena)video2.preload="auto"},2500)});
   document.addEventListener("click",function(e){
     var t=e.target;
-    while(t&&t!==document){if(t.id==="musica"||t.id==="oir"||t.id==="entrada"||t.className==="panel abre")return;t=t.parentNode}
+    while(t&&t!==document){if(t.id==="musica"||t.id==="oir"||t.id==="apagar"||t.id==="entrada"||t.className==="panel abre")return;t=t.parentNode}
     if(!decidido)suenaMusica();
   });
   document.addEventListener("visibilitychange",function(){
