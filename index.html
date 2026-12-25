@@ -61,18 +61,18 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 .ramo{position:absolute;left:50%;top:-4.1rem;width:18.5rem;margin-left:-9.25rem;z-index:3;pointer-events:none}
 .ramo img{width:100%;height:auto}
 .ramo .luz{position:absolute;left:0;top:0}
-.foto{position:relative;height:35rem;overflow:hidden;border-radius:.15rem;background:#0b090b}
-.foto video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.foto .suya{position:absolute;left:0;top:0;width:100%;height:auto}
-.foto:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(rgba(9,5,8,.1),rgba(9,5,8,.03) 20%,rgba(9,5,8,.32) 27%,rgba(9,5,8,.9) 34%,rgba(9,5,8,.95) 55%,#0b090b);box-shadow:inset 0 0 2.5rem rgba(5,2,4,.45)}
-.mensaje{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:2.4rem 1rem 1.2rem;color:#fff4de;text-shadow:0 .06rem .35rem rgba(0,0,0,.75);font-size:1.04rem;line-height:1.48}
+.foto{position:relative;height:29rem;overflow:hidden;border-radius:.15rem;background:#0b090b}
+.foto video,.foto .suya{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.foto .suya{object-position:70% 0}
+.foto:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(9,5,8,.37);box-shadow:inset 0 0 3rem rgba(5,2,4,.45)}
+.mensaje{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:2.4rem 1.05rem 1rem;color:#fff4de;text-shadow:0 .06rem .2rem rgba(0,0,0,.95),0 0 .7rem rgba(0,0,0,.8);font-size:1.09rem;line-height:1.5}
 .mensaje h2{font-weight:400;font-style:italic;font-size:2.15rem;line-height:1.15;color:#ffdc9c;margin-bottom:.8rem}
 .mensaje p{text-wrap:pretty}
 .mensaje p+p{margin-top:.65rem;text-wrap:balance}
 .mensaje .fin{font-style:italic;font-size:1.75rem;line-height:1.2;color:#ffdc9c;margin-top:.8rem}
 .oir{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:3.1rem;border:0;background:none;color:#7a1c38;font:inherit;font-size:1.08rem;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:.3rem}
 .oir svg{width:1.9rem;height:1.9rem;margin-right:.6rem}
-.foto .v2{z-index:2;object-fit:contain;object-position:50% 70%;background:#0b090b;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.foto .v2{z-index:2;object-position:50% 0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
 .suena .foto .v2{opacity:1;visibility:visible;transition:opacity .9s ease}
 .baja .foto .v2{object-fit:contain;background:#0b090b}
 .oir .on,.suena .oir .ver,.oir .quitar{display:none}
@@ -153,11 +153,10 @@ button:focus:not(:focus-visible){outline:0}
 .ancha .musica{margin-top:.6rem;min-height:2.6rem}
 .ancha .nota span,.baja .nota span{display:inline}
 .ancha .nota{bottom:.6rem;font-size:.95rem}
-.ancha .carta{position:absolute;right:4.5%;top:50%;margin-top:-14.8rem;width:21rem}
+.ancha .carta{position:absolute;right:4.5%;top:50%;margin-top:-13.6rem;width:21rem}
 .ancha .ramo{width:20.5rem;margin-left:-10.25rem;top:-4.4rem}
-.ancha .foto{height:33rem}
-.ancha .mensaje{font-size:1.09rem;padding:2.6rem 1.2rem 1.2rem}
-.ancha .foto:after{background:linear-gradient(rgba(9,5,8,.1),rgba(9,5,8,.03) 23%,rgba(9,5,8,.32) 31%,rgba(9,5,8,.9) 38%,rgba(9,5,8,.95) 58%,#0b090b)}
+.ancha .foto{height:31rem}
+.ancha .mensaje{font-size:1.17rem;padding:2.6rem 1.3rem 1rem}
 .ancha .suelo{position:absolute;left:0;bottom:0;width:58%;margin:0 0 0 1.5rem;height:14rem;z-index:1}
 .ancha .regalo{bottom:2.7rem;width:12.6rem;margin-left:-6.3rem}
 .ancha .arbol{left:auto;right:-7.6rem;margin:0;bottom:2.9rem;width:14.8rem}
@@ -178,9 +177,7 @@ button:focus:not(:focus-visible){outline:0}
 .baja .carta{position:absolute;right:1.4rem;top:4.7rem;margin:0;width:20.5rem;padding:.45rem .45rem 0}
 .baja .ramo{width:13.5rem;margin-left:-6.75rem;top:-3.1rem}
 .baja .foto{height:21rem}
-.baja .foto .suya{top:-3rem}
-.baja .foto:after{background:rgba(9,5,8,.66)}
-.baja .mensaje{justify-content:center;font-size:.97rem;line-height:1.4;padding:1.9rem .9rem .4rem}
+.baja .mensaje{font-size:.97rem;line-height:1.4;padding:1.9rem .9rem .4rem}
 .baja .mensaje h2{font-size:1.6rem;margin-bottom:.45rem}
 .baja .mensaje p+p{margin-top:.4rem}
 .baja .mensaje .fin{font-size:1.35rem;margin-top:.45rem}
@@ -216,7 +213,7 @@ button:focus:not(:focus-visible){outline:0}
     <section class="carta" id="carta">
       <div class="ramo" aria-hidden="true"><img src="media/ramo.webp" alt="" width="1000" height="400"><img class="luz" src="media/ramo-l.webp" alt="" width="1000" height="400"></div>
       <div class="foto">
-        <img class="suya" src="media/foto.webp" alt="" width="1040" height="1693">
+        <img class="suya" src="media/foto-completa.webp" alt="" width="1075" height="1725">
         <video class="v2" id="video2" src="media/falta.mp4" playsinline webkit-playsinline preload="none" aria-label="Hoy ya es 25 de diciembre pero siento que me falta algo, bueno, más bien alguien. Sin ella no se siente igual."></video>
         <div class="mensaje">
           <h2>Feliz Navidad.</h2>
