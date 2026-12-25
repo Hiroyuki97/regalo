@@ -219,7 +219,7 @@ button:focus:not(:focus-visible){outline:0}
     <h2 id="ctitulo">Ver el video</h2>
     <p>Para verlo, escribe la contraseña.</p>
     <div class="casillas"><label>Día<input type="tel" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="cpista"></label><label>Mes<input type="tel" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="cpista"></label></div>
-    <p class="pista" id="cpista">Pista: el cumpleaños de Jona.</p>
+    <p class="pista" id="cpista">Pista de la contraseña: cumpleaños de Jona</p>
     <p class="estado" aria-live="polite"></p>
     <button class="manda" type="submit">Ver el video</button>
     <button class="deja" type="button">Volver</button>
@@ -366,6 +366,8 @@ button:focus:not(:focus-visible){outline:0}
     if(si)callaMusica();else if(conMusica)suenaMusica();
     marca();
   }
+  function mul(x,y){return Math.imul?Math.imul(x,y):((((x>>>16)*y)<<16)+((x&65535)*y))|0}
+  function huella(t){var a=-2128831035,b=461845907,n,k;for(n=0;n<40000;n++)for(k=0;k<t.length;k++){a=mul(a^t.charCodeAt(k),16777619);b=mul(b^(a>>>13)^n,597399067)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
   /* ventanita con dia y mes; alMandar(dia,mes,ventana) */
   function ventana(id,volverA,alMandar){
     var p=$(id), i=p.getElementsByTagName("input"), f=p.getElementsByTagName("form")[0], v={}, k;
@@ -393,7 +395,7 @@ button:focus:not(:focus-visible){outline:0}
   }
   var pase=false; try{pase=sessionStorage.getItem("pase")==="si"}catch(e){}
   var candado=ventana("candado","oir",function(d,m,v){
-    if((d*37+m*411)%9973!==5039){v.no("Esa no es. Inténtalo otra vez.");return}
+    if(huella("candado:"+d+"-"+m)!=="1k3u4791eq7hk1"){v.no("Esa no es. Inténtalo otra vez.");return}
     pase=true; try{sessionStorage.setItem("pase","si")}catch(e){}
     v.cierra(); alterna(true);
   });
