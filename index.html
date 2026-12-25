@@ -46,7 +46,14 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 .nom{color:#c9cfc3;font-size:.98rem;margin-top:.3rem}
 .fecha{color:#c9cfc3;font-size:1.04rem;line-height:1.5;max-width:22em;margin:0 auto;text-wrap:balance}
 
-.carta{position:relative;z-index:2;width:19rem;margin-top:4.7rem;padding:.6rem .6rem 0;background:#f3e6cf;border-radius:.35rem;box-shadow:0 1.4rem 3rem rgba(0,0,0,.5),0 .2rem .5rem rgba(0,0,0,.35)}
+.musica{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;margin-top:1.05rem;min-height:2.8rem;padding:.2rem 1.35rem .2rem 1.1rem;border:.07rem solid rgba(255,220,156,.6);border-radius:2rem;background:rgba(12,30,32,.72);color:#ffe3ae;font:inherit;font-size:1.06rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.musica svg{width:1.3rem;height:1.3rem;margin-right:.5rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.musica .on{display:none}
+.toca .musica .on{display:inline}
+.toca .musica .off{display:none}
+.toca .musica{background:rgba(122,28,56,.85);border-color:rgba(255,220,156,.8)}
+
+.carta{position:relative;z-index:2;width:19rem;margin-top:4.5rem;padding:.6rem .6rem 0;background:#f3e6cf;border-radius:.35rem;box-shadow:0 1.4rem 3rem rgba(0,0,0,.5),0 .2rem .5rem rgba(0,0,0,.35)}
 .ramo{position:absolute;left:50%;top:-4.1rem;width:18.5rem;margin-left:-9.25rem;z-index:3;pointer-events:none}
 .ramo img{width:100%;height:auto}
 .ramo .luz{position:absolute;left:0;top:0}
@@ -88,13 +95,14 @@ button:focus:not(:focus-visible){outline:0}
 .ancha .escena,.baja .escena{padding-bottom:42.97%;background-image:url(media/escena-h.webp)}
 .ancha .guirnalda,.ancha .guirnalda i{background-size:21rem auto;height:10.33rem}
 .ancha main{min-height:46rem;max-width:74rem;margin:0 auto;padding:0;display:block;height:100vh;height:100svh}
-.ancha .cuenta{position:absolute;left:1.5rem;top:9.6rem;width:58%}
-.ancha h1{font-size:2.75rem;max-width:13em}
+.ancha .cuenta{position:absolute;left:1.5rem;top:9rem;width:58%}
+.ancha h1{font-size:2.5rem;max-width:13em}
 .ancha .num{font-size:6.6rem}
 .ancha .parte{margin:0 1.05rem}
 .ancha .nom{font-size:1.25rem}
-.ancha .fecha{font-size:1.22rem;max-width:24em}
-.ancha .reloj{margin:1.3rem 0 .9rem}
+.ancha .fecha{font-size:1.18rem;line-height:1.42;max-width:24em}
+.ancha .reloj{margin:1.05rem 0 .7rem}
+.ancha .musica{margin-top:.75rem;min-height:2.6rem}
 .ancha .carta{position:absolute;right:4.5%;top:50%;margin-top:-13.6rem;width:21rem}
 .ancha .ramo{width:20.5rem;margin-left:-10.25rem;top:-4.4rem}
 .ancha .foto{height:31rem}
@@ -107,11 +115,12 @@ button:focus:not(:focus-visible){outline:0}
 .baja .guirnalda,.baja .guirnalda i{background-size:14rem auto;height:6.9rem}
 .baja .guirnalda{top:-1rem}
 .baja main{min-height:29.8rem;max-width:62rem;margin:0 auto;padding:0;display:block;height:100vh;height:100svh}
-.baja .cuenta{position:absolute;left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));top:5.6rem;width:54%}
+.baja .cuenta{position:absolute;left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));top:5.2rem;width:54%}
 .baja h1{font-size:1.6rem;max-width:none}
 .baja .num{font-size:4rem}
 .baja .parte{margin:0 .5rem}
-.baja .reloj{margin:.7rem 0 .6rem}
+.baja .reloj{margin:.55rem 0 .45rem}
+.baja .musica{margin-top:.55rem;min-height:2.4rem;font-size:1rem}
 .baja .nom{margin-top:.1rem}
 .baja .fecha{font-size:1rem;line-height:1.4}
 .baja .carta{position:absolute;right:1.4rem;top:4.7rem;margin:0;width:20.5rem;padding:.45rem .45rem 0}
@@ -123,7 +132,7 @@ button:focus:not(:focus-visible){outline:0}
 .baja .mensaje .fin{font-size:1.35rem;margin-top:.45rem}
 .baja .oir{min-height:2.6rem;font-size:1rem}
 .baja .suelo{position:absolute;left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));bottom:0;width:54%;margin:0;height:9rem;z-index:1}
-.baja .regalo{bottom:1rem;width:8.4rem;margin-left:-4.2rem}
+.baja .regalo{bottom:.8rem;width:7.8rem;margin-left:-3.9rem}
 .baja .arbol{left:auto;right:-3.4rem;margin:0;bottom:1rem;width:9.6rem}
 .baja .aviso{left:auto;right:50%;bottom:2.2rem;width:9rem;margin:0 4.6rem 0 0;text-align:right;line-height:1.25;font-size:1rem}
 
@@ -147,6 +156,8 @@ button:focus:not(:focus-visible){outline:0}
         <div class="parte"><div class="num" id="s"><span>0</span><span>0</span></div><div class="nom" id="sn">segundos</div></div>
       </div>
       <p class="fecha" id="fecha">Se abre apenas termine el año, el 1 de enero a las 12:00 a. m., hora de Perú.</p>
+      <button class="musica" id="musica" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><span class="off">Poner música</span><span class="on">Quitar la música</span></button>
+      <audio id="pista" src="media/noche-de-paz.m4a" loop preload="none"></audio>
     </section>
     <section class="carta" id="carta">
       <div class="ramo" aria-hidden="true"><img src="media/ramo.webp" alt="" width="1000" height="400"><img class="luz" src="media/ramo-l.webp" alt="" width="1000" height="400"></div>
@@ -159,7 +170,7 @@ button:focus:not(:focus-visible){outline:0}
           <p class="fin">Te amo.</p>
         </div>
       </div>
-      <button class="oir" id="oir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span class="off">Escuchar con sonido</span><span class="on">Quitar el sonido</span></button>
+      <button class="oir" id="oir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span class="off">Escuchar el video</span><span class="on">Quitar sonido del video</span></button>
     </section>
     <section class="suelo">
       <div class="arbol" aria-hidden="true"><img src="media/arbol.webp" alt="" width="820" height="1240"><img class="luz" src="media/arbol-l1.webp" alt="" width="820" height="1240"><img class="luz b" src="media/arbol-l2.webp" alt="" width="820" height="1240"></div>
@@ -267,11 +278,50 @@ button:focus:not(:focus-visible){outline:0}
   function toca(){var p=video.play&&video.play();if(p&&p["catch"])p["catch"](function(){});return p}
   video.muted=true;
   if(!calma)toca();
+  var pista=$("pista"), conMusica=false, decidido=false, videoSuena=false, baja;
+  function marca(){document.body.classList[conMusica&&!videoSuena?"add":"remove"]("toca")}
+  function volumen(a,alFinal){
+    clearInterval(baja);
+    baja=setInterval(function(){
+      var v=pista.volume, n=v+(a>v?.05:-.08);
+      if((a>v&&n>=a)||(a<=v&&n<=a)){n=a;clearInterval(baja);if(alFinal)alFinal()}
+      pista.volume=Math.max(0,Math.min(1,n));
+    },50);
+  }
+  function suenaMusica(){
+    try{pista.volume=0}catch(e){}
+    var p=pista.play();
+    volumen(.75);
+    if(p&&p.then)p.then(function(){conMusica=true;decidido=true;marca()},function(){conMusica=false;marca()});
+    else{conMusica=true;decidido=true;marca()}
+  }
+  function callaMusica(){volumen(0,function(){pista.pause()})}
+  $("musica").addEventListener("click",function(){
+    decidido=true;
+    if(conMusica&&!videoSuena){conMusica=false;callaMusica();marca();return}
+    if(videoSuena)sonidoVideo(false);
+    conMusica=true;suenaMusica();marca();
+  });
+  function sonidoVideo(si){
+    videoSuena=si; video.muted=!si;
+    if(si){try{video.currentTime=0}catch(e){}toca()}
+    $("carta").className="carta"+(si?" suena":"");
+  }
   $("oir").addEventListener("click",function(){
-    var suena=video.muted;
-    video.muted=!suena;
-    if(suena){try{video.currentTime=0}catch(e){}toca()}
-    $("carta").className="carta"+(suena?" suena":"");
+    var si=!videoSuena;
+    if(!decidido){decidido=true;conMusica=true}
+    sonidoVideo(si);
+    if(si)callaMusica();else if(conMusica)suenaMusica();
+    marca();
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    while(t&&t!==document){if(t.id==="musica"||t.id==="oir")return;t=t.parentNode}
+    if(!decidido)suenaMusica();
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){clearInterval(baja);pista.pause();if(videoSuena)video.pause()}
+    else if(conMusica&&!videoSuena)suenaMusica();
   });
   tic();
 
