@@ -53,6 +53,9 @@ h1{font-weight:400;font-size:1.72rem;line-height:1.22;max-width:15em;margin:0 au
 .musica{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;margin-top:1.05rem;min-height:2.8rem;padding:.2rem 1.35rem .2rem 1.1rem;border:.07rem solid rgba(255,220,156,.6);border-radius:2rem;background:rgba(12,30,32,.72);color:#ffe3ae;font:inherit;font-size:1.06rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .musica svg{width:1.3rem;height:1.3rem;margin-right:.5rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .musica .on{display:none}
+.cancion{display:none;width:19rem;margin:1.1rem auto 0;padding:.45rem;background:#f3e6cf;border-radius:.35rem;box-shadow:0 1rem 2.2rem rgba(0,0,0,.5)}
+.conyt .cancion{display:block}
+.cancion iframe{display:block;width:100%;height:10.2rem;min-height:200px;border:0;border-radius:.15rem;background:#0b090b}
 .toca .musica .on{display:inline}
 .toca .musica .off{display:none}
 .toca .musica{background:rgba(122,28,56,.85);border-color:rgba(255,220,156,.8)}
@@ -153,6 +156,9 @@ button:focus:not(:focus-visible){outline:0}
 .ancha .musica{margin-top:.6rem;min-height:2.6rem}
 .ancha .nota span,.baja .nota span{display:inline}
 .ancha .nota{bottom:.6rem;font-size:.95rem}
+.ancha .cancion{position:fixed;z-index:4;left:1.2rem;bottom:1.2rem;width:16.5rem;max-width:18.5vw;min-width:200px;margin:0;padding:.35rem}
+.ancha .cancion iframe{height:9rem}
+.conyt .ancha .aviso{right:auto;left:50%;margin:0 0 0 6.9rem;width:8rem;text-align:left}
 .ancha .carta{position:absolute;right:4.5%;top:50%;margin-top:-13.6rem;width:21rem}
 .ancha .ramo{width:20.5rem;margin-left:-10.25rem;top:-4.4rem}
 .ancha .foto{height:31rem}
@@ -172,6 +178,8 @@ button:focus:not(:focus-visible){outline:0}
 .baja .reloj{margin:.55rem 0 .45rem}
 .baja .musica{margin-top:.35rem;min-height:2.25rem;font-size:1rem}
 .baja .nota{left:1rem;left:calc(1rem + env(safe-area-inset-left,0px));width:54%;padding:0;bottom:.4rem;font-size:.76rem;white-space:nowrap}
+.baja .cancion{width:17rem;margin-top:.8rem;padding:.35rem}
+.conyt .baja main{min-height:48rem}
 .baja .nom{margin-top:.1rem}
 .baja .fecha{font-size:1rem;line-height:1.4}
 .baja .carta{position:absolute;right:1.4rem;top:4.7rem;margin:0;width:20.5rem;padding:.45rem .45rem 0}
@@ -208,7 +216,7 @@ button:focus:not(:focus-visible){outline:0}
       </div>
       <p class="fecha" id="fecha">Se abre apenas termine el año, el 1 de enero a las 12:00 a. m., hora de Perú.</p>
       <button class="musica" id="musica" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><span class="off">Reanudar la música</span><span class="on">Apagar la música</span></button>
-      <audio id="pista" src="media/noche-de-paz.m4a" loop preload="auto"></audio>
+      <div class="cancion" id="cancion"></div>
     </section>
     <section class="carta" id="carta">
       <div class="ramo" aria-hidden="true"><img src="media/ramo.webp" alt="" width="1000" height="400"><img class="luz" src="media/ramo-l.webp" alt="" width="1000" height="400"></div>
@@ -356,7 +364,36 @@ button:focus:not(:focus-visible){outline:0}
   function toca(){var p=video.play&&video.play();if(p&&p["catch"])p["catch"](function(){});return p}
   video.muted=true;
   if(!calma)toca();
-  var pista=$("pista"), video2=$("video2"), conMusica=false, decidido=false, videoSuena=false, baja;
+  var pista=youtube("LlgUoOJ5PPU","Música de la página"), video2=$("video2"), conMusica=false, decidido=false, videoSuena=false, baja;
+  /* reproductor de YouTube con los mismos mandos que un <audio> */
+  function youtube(id,titulo){
+    var O="https://www.youtube-nocookie.com", m=null, estado=-1, vol=0, quiere=false, p={};
+    function manda(o){try{if(m)m.contentWindow.postMessage(JSON.stringify(o),O)}catch(e){}}
+    function orden(f,a){manda({event:"command",func:f,args:a||[]})}
+    p.play=function(){
+      quiere=true;
+      if(m){orden("playVideo");return}
+      m=document.createElement("iframe"); m.title=titulo;
+      m.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
+      m.setAttribute("allowfullscreen",""); m.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      m.onload=function(){manda({event:"listening",id:1,channel:"widget"})};
+      m.src=O+"/embed/"+id+"?autoplay=1&playsinline=1&rel=0&loop=1&playlist="+id+"&enablejsapi=1&origin="+encodeURIComponent(location.protocol+"//"+location.host);
+      $("cancion").appendChild(m); document.body.classList.add("conyt"); setTimeout(midenieve,50);
+    };
+    p.pause=function(){quiere=false;orden("pauseVideo")};
+    Object.defineProperty(p,"paused",{get:function(){return !(m&&quiere)}});
+    Object.defineProperty(p,"volume",{get:function(){return vol},set:function(v){vol=v;orden("setVolume",[Math.round(v*100)])}});
+    window.addEventListener("message",function(e){
+      if(!m||e.source!==m.contentWindow||e.origin!==O)return;
+      var d; try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(x){return}
+      var n=d&&d.info&&typeof d.info==="object"?d.info.playerState:(d&&d.event==="onStateChange"?d.info:undefined);
+      if(typeof n!=="number"||n===estado)return;
+      estado=n;
+      if(n===1){orden("setVolume",[Math.round((vol||.75)*100)]);if(!quiere){quiere=true;conMusica=true;decidido=true;if(videoSuena)sonidoVideo(false);volumen(.75);marca()}}
+      if(n===2&&quiere&&!document.hidden){quiere=false;conMusica=false;marca()}
+    });
+    return p;
+  }
   function marca(){document.body.classList[conMusica&&!videoSuena?"add":"remove"]("toca")}
   function volumen(a,alFinal){
     clearInterval(baja);
@@ -404,12 +441,6 @@ button:focus:not(:focus-visible){outline:0}
   document.body.classList.add("cubierta"); document.documentElement.style.overflow="hidden";
   try{$("entrada").focus({preventScroll:true})}catch(e){}
   $("entrada").addEventListener("click",function(){descubre();if(!conMusica||pista.paused){decidido=true;conMusica=true;suenaMusica();marca()}this.blur()});
-  (function(){
-    try{pista.volume=0}catch(e){}
-    var p=pista.play();
-    if(p&&p.then)p.then(function(){if(!decidido){decidido=true;conMusica=true;marca();volumen(.75);descubre()}},function(){});
-    else if(!pista.paused){decidido=true;conMusica=true;marca();volumen(.75);descubre()}
-  })();
   /* ventanita con dia y mes; alMandar(dia,mes,ventana) */
   function ventana(id,volverA,alMandar){
     var p=$(id), i=p.getElementsByTagName("input"), f=p.getElementsByTagName("form")[0], v={}, k;
